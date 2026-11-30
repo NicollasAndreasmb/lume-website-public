@@ -1,0 +1,42 @@
+# Atualizações de versão do Dependabot. Os alertas e as atualizações de
+# segurança são ativados nas configurações do repositório (ver README,
+# "Repositório no GitHub"); este arquivo só agenda as atualizações de versão.
+#
+# - O ecossistema "npm" também cobre o pnpm: o Dependabot detecta o
+#   pnpm-lock.yaml e o atualiza com o pnpm declarado em packageManager.
+# - Só dependências diretas (as de package.json); as indiretas mudam junto
+#   quando necessário, e as vulneráveis chegam pelas atualizações de segurança.
+# - Atualizações menores e de correção são agrupadas; versões maiores chegam
+#   em PRs separados, para revisão individual.
+# - Nenhum PR é aplicado automaticamente: cada um passa por revisão e pelos
+#   testes locais (pnpm lint, typecheck, test, build, test:e2e) antes do merge.
+# - Não há entrada para github-actions porque o projeto não tem workflows.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-type: direct
+    # Sem "cooldown" próprio: o Dependabot o repassa ao pnpm como
+    # minimum-release-age, que vale também para dependências indiretas. Mesmo
+    # sem ele, o Dependabot já aplica 3 dias ao pnpm (minimum-release-age=4320,
+    # visto em 2026-11-13); uma atualização que exija dependência indireta mais
+    # nova falha com ERR_PNPM_NO_MATURE_MATCHING_VERSION e é refeita na semana
+    # seguinte. Um cooldown maior (5 dias) bloqueava quase todas.
+    groups:
+      producao:
+        dependency-type: production
+        update-types: [minor, patch]
+      desenvolvimento:
+        dependency-type: development
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope

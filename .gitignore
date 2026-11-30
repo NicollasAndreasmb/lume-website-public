@@ -1,0 +1,69 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Builds e artefatos gerados pelo Next.js / TypeScript
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Testes e cobertura
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.cache/
+
+# Segredos e configuração local — nunca versionar (exceto o exemplo)
+.env*
+!.env.example
+*.pem
+*.key
+
+# Deploy
+.vercel/
+
+# Logs, caches, temporários e backups
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.eslintcache
+*.tmp
+*.swp
+*~
+*.bak
+*.orig
+scratchpad/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Configuração local de editores e ferramentas (incluindo agentes de IA):
+# sessões, memória, regras locais e históricos ficam fora do repositório.
+.idea/
+.vscode/
+.claude/
+CLAUDE.local.md
+.cursor/
+.codex/
+.gemini/
+.aider*
+.windsurf/
+.continue/
+.specstory/
+
+# Relatórios internos de revisão (inventário, roteiro de commit): só locais
+docs/internal/
+
+# Pendentes de autorização: mantidos só localmente até a confirmação de origem e
+# direitos (ver COPYRIGHT.md). O site local continua usando todos eles.
+# Capturas originais do SaaS, substituídas pelas reproduções sintéticas de public/demo/:
+/public/product/
+# Marca (lâmpada) no cabeçalho. Os ícones derivados (src/app/favicon.ico,
+# icon.png, apple-icon.png) são versionados desde 2026-11-16, por decisão do
+# responsável (COPYRIGHT.md, pendência 4):
+/public/brand/lume-bulb.png

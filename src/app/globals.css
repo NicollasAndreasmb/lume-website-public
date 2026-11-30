@@ -1,0 +1,306 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Identidade "caderno clínico": papel quente, tinta azul-marinho e as quatro
+ * cores dos pontos da marca L.U.M.E. usadas como sistema — cada uma marca uma
+ * frente do produto (paciente, rotina, evolução, clínica).
+ */
+:root {
+  --background: #f5f2ec;
+  --surface: #fffdf9;
+  --surface-muted: #ece7dd;
+  --foreground: #12213a;
+  --muted: #545f71;
+  --border: #ddd6c9;
+  --border-strong: #c5bdad;
+  --primary: #172a46;
+  --primary-hover: #223a5f;
+  --primary-foreground: #fffdf9;
+  --accent: #f2a007;
+  --accent-soft: #fdefd0;
+  --ring: #172a46;
+  --ink-band: #12213a;
+  --ink-band-foreground: #f5f2ec;
+  --ink-band-muted: #aeb8c8;
+  /* Cores da marca: tons de preenchimento e tons legíveis como texto (AA). */
+  --brand-amber: #feb016;
+  --brand-green: #5fbf92;
+  --brand-purple: #b183ca;
+  --brand-blue: #59ade4;
+  --brand-amber-ink: #8a5600;
+  --brand-green-ink: #23704d;
+  --brand-purple-ink: #6f4589;
+  --brand-blue-ink: #1d628f;
+  --success: #1f6b4a;
+  --success-soft: #e3f2ea;
+  --danger: #8c2f2f;
+  --danger-soft: #faeaea;
+  --shadow-color: 18 33 58;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0a1220;
+  --surface: #0f1a2d;
+  --surface-muted: #15233a;
+  --foreground: #edf1f7;
+  --muted: #a3afc2;
+  --border: #22324b;
+  --border-strong: #34496b;
+  --primary: #feb016;
+  --primary-hover: #ffc54d;
+  --primary-foreground: #0a1220;
+  --accent: #feb016;
+  --accent-soft: #2b2413;
+  --ring: #feb016;
+  --ink-band: #060c17;
+  --ink-band-foreground: #edf1f7;
+  --ink-band-muted: #a3afc2;
+  --brand-amber-ink: #ffc64f;
+  --brand-green-ink: #82d6ae;
+  --brand-purple-ink: #cfa8e4;
+  --brand-blue-ink: #8cc8f0;
+  --success: #7fd3a8;
+  --success-soft: #12291f;
+  --danger: #ff9b9b;
+  --danger-soft: #2e1717;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-ink-band: var(--ink-band);
+  --color-ink-band-foreground: var(--ink-band-foreground);
+  --color-ink-band-muted: var(--ink-band-muted);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-green: var(--brand-green);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-amber-ink: var(--brand-amber-ink);
+  --color-brand-green-ink: var(--brand-green-ink);
+  --color-brand-purple-ink: var(--brand-purple-ink);
+  --color-brand-blue-ink: var(--brand-blue-ink);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 8px 24px -12px rgb(var(--shadow-color) / 0.18);
+  --shadow-float: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 24px 60px -24px rgb(var(--shadow-color) / 0.35);
+  --shadow-deep:
+    0 1px 1px rgb(var(--shadow-color) / 0.05), 0 12px 24px -8px rgb(var(--shadow-color) / 0.16),
+    0 48px 96px -32px rgb(var(--shadow-color) / 0.38);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-glow-in: glow-in 1.6s var(--ease-out-soft) 0.3s both;
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+  --animate-page-in: page-in 0.45s var(--ease-out-soft) both;
+  --animate-fade-up: fade-up 0.4s var(--ease-out-soft) both;
+  --animate-pop-in: pop-in 0.35s var(--ease-out-soft) both;
+}
+
+/* Luz do topo da home (HeroGlow): surge e desliza um pouco na diagonal. */
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    translate: -8% -10%;
+  }
+  to {
+    opacity: 0.22;
+    translate: 0 0;
+  }
+}
+
+/*
+ * Entrada do topo das páginas: só deslocamento, sem opacidade. Animar a
+ * opacidade de títulos e parágrafos atrasava o LCP (medido no Lighthouse).
+ */
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/*
+ * Anima a propriedade `scale` (não `transform`): no Tailwind 4, `scale-x-0` usa
+ * `scale`, e as duas se compõem — animar `transform` deixava o risco em 0.
+ */
+@keyframes strike {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes fade-dim {
+  to {
+    opacity: 0.7;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Escala de títulos. Cada nível é limitado pela largura E pela altura do
+   * viewport (min(vw, svh)): em celulares em paisagem (ex.: 844x390) o título
+   * não ocupa a tela inteira, e não depende de breakpoints por largura.
+   */
+  .type-display {
+    font-size: clamp(2.6rem, min(8vw, 10svh), 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+  }
+
+  /* Título de páginas de conteúdo (funcionalidades, demonstração, para clínicas). */
+  .type-title {
+    font-size: clamp(2.3rem, min(7vw, 8svh), 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+  }
+
+  /* Título de páginas de tarefa (contato, entrar) e colunas estreitas (dúvidas). */
+  .type-title-sm {
+    font-size: clamp(2.2rem, min(6vw, 7svh), 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+  }
+
+  /* Abertura em frase longa (sobre). */
+  .type-manifesto {
+    font-size: clamp(1.9rem, min(4.6vw, 7svh), 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  /* Pauta de caderno: linhas horizontais finas, sem grade quadriculada. */
+  .ruled {
+    background-image: linear-gradient(to bottom, color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px);
+    background-size: 100% 2.25rem;
+  }
+
+  /* Sublinhado animado para links de texto. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-soft);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Acordeão nativo (<details>) com altura animada onde houver suporte. */
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.35s var(--ease-out-soft),
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}

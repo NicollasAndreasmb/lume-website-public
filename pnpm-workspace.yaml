@@ -1,0 +1,3 @@
+# Pacotes com scripts de instalação permitidos (pnpm 10 bloqueia por padrão).
+onlyBuiltDependencies:
+  - sharp
